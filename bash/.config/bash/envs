@@ -1,0 +1,5 @@
+export RIPGREP_CONFIG_PATH=~/.ripgreprc
+
+export BAT_THEME="Sublime Snazzy"
+
+export HISTTIMEFORMAT="%m/%d/%y %T "

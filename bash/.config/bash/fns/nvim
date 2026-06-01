@@ -1,0 +1,29 @@
+function nvim() {
+  workspace=$(basename $(git rev-parse --show-toplevel))
+  if [[ -z $workspace ]]; then
+    if [[ -n $TMUX ]]; then
+      workspace=$(tmux display-message -p '#S')
+    elif [[ $XDG_SESSION_DESKTOP == "sway" ]]; then
+      workspace=$(swaymsg -t get_workspaces | jq '.[] | select(.focused==true) | .id')
+    elif [[ $XDG_SESSION_DESKTOP == "Hyprland" ]]; then
+      workspace=$(hyprctl activeworkspace -j | jq '.id')
+    fi
+  fi
+
+  if [[ -z $workspace ]]; then
+    command nvim $@
+  else
+    ## replace spaces with _
+    workspace=${workspace// /_}
+
+    mkdir -p /tmp/nvim
+    socket=/tmp/nvim/server_${workspace}.pipe
+
+    if [[ -e ${socket} ]]; then
+      command nvim --server ${socket} --remote $(realpath -s $@)
+    else
+      command nvim --listen ${socket} $@
+    fi
+  fi
+}
+

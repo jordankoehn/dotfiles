@@ -1,0 +1,11 @@
+# Hide line numbers & header
+alias batc="bat --style=plain,header"
+
+alias lzg="lazygit"
+alias lzd="lazydocker"
+
+alias v="nvim"
+alias n="nvim"
+
+# Reconnect to sshfs mounts by default
+alias sshfs="sshfs -o reconnect"
